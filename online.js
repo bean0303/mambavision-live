@@ -109,16 +109,16 @@ addPacing(deck);
   let resume = null;
   try {
     if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
-      const snap = JSON.parse(sessionStorage.getItem('mv-playback'));
+      const snap = JSON.parse(sessionStorage.getItem('mv19-playback'));
       if (snap && scenes[snap.k] && Date.now() - snap.at < 90000) resume = snap;
     }
-    sessionStorage.removeItem('mv-playback');
+    sessionStorage.removeItem('mv19-playback');
   } catch {}
   window.addEventListener('pagehide',() => {
     const { k, f } = deck.active();
     const { p, playing } = deck.animation();
     try {
-      sessionStorage.setItem('mv-playback',JSON.stringify({k,f,p,play:playing,at:Date.now()}));
+      sessionStorage.setItem('mv19-playback',JSON.stringify({k,f,p,play:playing,at:Date.now()}));
     } catch {}
   });
   async function pollNotes() {
@@ -298,8 +298,8 @@ addPacing(deck);
   }
   function rememberRoom(id) {
     try {
-      if (id) sessionStorage.setItem('mv-remote',id);
-      else sessionStorage.removeItem('mv-remote');
+      if (id) sessionStorage.setItem('mv19-remote',id);
+      else sessionStorage.removeItem('mv19-remote');
     } catch {}
   }
   async function broadcast() {
@@ -330,7 +330,7 @@ addPacing(deck);
     }
   }
   try {
-    const stored=sessionStorage.getItem('mv-remote');
+    const stored=sessionStorage.getItem('mv19-remote');
     if (performance.getEntriesByType('navigation')[0]?.type==='reload' && /^[a-f0-9]{16,32}$/.test(stored)) room=stored;
   } catch {}
   $('pairStart').onclick = () => {

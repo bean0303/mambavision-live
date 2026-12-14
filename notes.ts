@@ -20,7 +20,7 @@ const asNotes = (rows: NoteRow[]) =>
 
 async function saveNote(db: D1Database, data: JsonObject): Promise<Response> {
   const { key, base, text, revision } = data;
-  if (typeof key !== "string" || !/^(?:[0-9]|1[0-4]):0:(zh|en)$/.test(key) ||
+  if (typeof key !== "string" || !/^(?:[0-9]|1[0-8]):0:(zh|en)$/.test(key) ||
       !validText(base) || !validText(text) ||
       typeof revision !== "string" || revision.length > 128) return invalid();
 
@@ -76,7 +76,7 @@ async function saveScreen(db: D1Database, data: JsonObject): Promise<Response> {
   }
   if (!isObject(state) || Object.keys(state).length !== 5) return invalid();
   const { k, p, play, lang, seq } = state;
-  if (typeof k !== "number" || !Number.isInteger(k) || k < 0 || k > 14 ||
+  if (typeof k !== "number" || !Number.isInteger(k) || k < 0 || k > 18 ||
       typeof p !== "number" || !Number.isFinite(p) || p < 0 || p > 1 ||
       typeof play !== "boolean" || (lang !== "zh" && lang !== "en") ||
       typeof seq !== "number" || !Number.isSafeInteger(seq) || seq < 0) return invalid();
