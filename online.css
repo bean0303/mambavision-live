@@ -1,0 +1,59 @@
+/* Collaborative toolbar and reversible presenter view. */
+.paced .topbar{background:#0c1d2ce8;padding:4px 5px 4px 12px;gap:6px;box-sizing:border-box;max-width:calc(100vw - 28px)}
+.paced .topbar .tbtn,.paced .edit-note{font-size:14px;line-height:1.3;min-height:34px;white-space:nowrap;touch-action:manipulation;padding:6px 10px}
+.paced .topbar #bPresent{font-weight:700}
+.paced #bRemote.casting{background:#123d43;border-color:#327b79;color:#9af7eb}
+#noteSync{color:#92e1d5;white-space:nowrap;font-size:14px;margin-right:7px}
+#noteSync.retry,.paced #bRemote.retry{color:#ffbc87}
+.paced #ppanel{display:grid;grid-template-columns:minmax(0,1fr);width:min(410px,calc(100vw - 24px));background:#102336;color:var(--ink);font-size:16px;line-height:1.6;gap:14px;z-index:54}
+.paced #ppanel .pair-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.paced #ppanel button{font-size:14px;line-height:1.4;min-height:36px;white-space:nowrap}
+.paced #ppanel input{font-size:16px}
+.paced #ppanel #pairOptions{min-width:0}
+.paced #ppanel #pairOptions p{margin:13px 0}
+.paced #ppanel p{margin:0;color:#d4e3ef}
+.paced #pairStatus{color:#ffbc87;font-size:14px}
+#pairStatus:empty,#pairExtra{display:none}
+.paced #ppanel .btns:has(#pairStart[hidden]){display:none}
+.paced .note-editor button{cursor:pointer}
+.paced .note-editor button:disabled{opacity:.55}
+.paced .note-editor pre{font:inherit;overflow-wrap:anywhere;background:var(--bg);padding:12px;border-radius:7px}
+.paced .note-editor summary{cursor:pointer;color:var(--gold)}
+#liveShow{box-sizing:border-box;position:fixed;inset:0;margin:0;padding:0;width:100vw;max-width:none;height:100dvh;max-height:none;border:none;background:#000;overflow:hidden;touch-action:none;overscroll-behavior:none;cursor:none;outline:none}
+#liveShow[open]{display:grid;place-items:center}
+#liveShow::backdrop{background:#000}
+#liveShow canvas{width:min(100vw,177.7777778dvh);height:auto;display:block;user-select:none}
+#liveShow.tools{cursor:auto}
+#liveTools{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));padding:5px;display:flex;gap:5px;flex-wrap:wrap;justify-content:center;visibility:hidden;opacity:0;background:#081420f5;border:1px solid #294358;border-radius:12px;transition:opacity .14s}
+#liveShow.tools #liveTools{visibility:visible;opacity:1}
+#liveTools .tbtn{font-size:15px;min-height:40px;background:#102336}
+#liveTools .tbtn:disabled{opacity:.55;cursor:default}
+#liveTools #bSpeaker{background:var(--gold);color:#08202a}
+@media(max-width:970px){.paced .topbar .tbtn{padding-inline:8px}#noteSync{font-size:13px}}
+@media(max-width:860px){
+  .paced .topbar{gap:5px;padding:4px 4px 4px 9px;max-width:none}
+  .paced .topbar .tbtn{font-size:14px;padding:5px 8px;min-height:32px}
+  #bSignOut,#bProject{display:none}
+  #pairExtra{display:flex;gap:8px;border-top:1px solid #294356;padding-top:13px}
+  #noteSync{display:none}
+  .paced #ppanel{top:54px;right:12px}
+}
+@media(max-width:470px){
+  #compactBudget{white-space:pre-line;line-height:1.28;font-size:12px}
+  .paced .topbar .tbtn{padding:4px 7px;font-size:13px}
+  #liveTools{right:6px;left:6px;gap:4px;padding:4px}
+  #liveTools .tbtn{padding:5px 7px;font-size:14px}
+}
+@media(max-width:399px){
+  .paced .topbar{padding-left:7px}
+  #compactBudget{max-width:86px;white-space:normal;line-height:1.3;font-size:11px}
+  #liveTools .tbtn{padding:5px 6px;font-size:13px}
+}
+@media(max-width:355px){
+  .paced .topbar .tbtn{padding:4px 6px}
+  .paced #ppanel{padding:14px}
+  #compactBudget{max-width:78px}
+  #liveTools .tbtn{font-size:12px;padding:5px}
+}
+@media(prefers-reduced-motion:reduce){#liveTools{transition:none}}
+
